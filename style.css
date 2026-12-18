@@ -96,10 +96,10 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--sma
 .edu{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px var(--gutter)}
 .edu .when{margin:6px 0 14px}
 
-.forest{height:clamp(280px,52vw,760px);overflow:hidden}
-.forest img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-
-.contact{background:var(--ink);color:var(--on-ink);padding:var(--gap) var(--gutter) 28px;display:grid;grid-template-columns:45fr 55fr;gap:40px var(--gutter)}
+.contact{position:relative;isolation:isolate;min-height:min(100svh,62vw);grid-template-rows:1fr auto;background:var(--ink);color:var(--on-ink);padding:var(--gap) var(--gutter) 28px;display:grid;grid-template-columns:45fr 55fr;gap:40px var(--gutter)}
+.contact .forest{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+/* Flat scrim: keeps the light text readable on the brightest fog. */
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(7 19 14/.48)}
 .contact h2{font-size:clamp(2.5rem,1.4rem + 4vw,5rem)}
 .contact-body>*+*{margin-top:28px}
 .contact .lead{max-width:38ch}
@@ -142,6 +142,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--sma
   .stage{height:36svh}
   h1{font-size:clamp(3.5rem,17vw,7rem)}
   .match>div,.ai-text,.contact{grid-template-columns:1fr}
+  .contact{grid-template-rows:auto}
   .match>div{gap:8px}
   .edu{grid-template-columns:1fr}
   .skills{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:36px var(--gutter);margin-top:56px}
